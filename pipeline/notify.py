@@ -18,7 +18,7 @@ from .schema import Storyboard
 from .speech import caption_text
 
 ROOT = Path(__file__).resolve().parent.parent
-# Telegram chat id of the reviewer (required): export SHORTS_TELEGRAM_TARGET=<chat id>
+# Telegram chat id that receives notifications (optional): export SHORTS_TELEGRAM_TARGET=<chat id>
 TARGET = os.environ.get("SHORTS_TELEGRAM_TARGET", "")
 # Telegram media captions are capped at 1024 characters.
 CAPTION_LIMIT = 1000
@@ -72,6 +72,20 @@ def send_review(qid: str) -> None:
             "--presentation", buttons(qid),
         ],
         check=True, capture_output=True, text=True, timeout=300,
+    )
+
+
+def send_published(qid: str, url: str) -> None:
+    """Informational Telegram message after an automatic upload (no buttons)."""
+    if not TARGET:
+        return
+    st = load_status()[qid]
+    sb = Storyboard.model_validate_json((ROOT / st["storyboard"]).read_text())
+    src = sb.source.label() if sb.source else "JEE"
+    subprocess.run(
+        ["openclaw", "message", "send", "--channel", "telegram", "--target", TARGET,
+         "--message", f"✅ Published JEE Short: {src} ({qid})\n{url}"],
+        check=True, capture_output=True, text=True, timeout=120,
     )
 
 

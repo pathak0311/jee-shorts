@@ -29,6 +29,21 @@ def _move(qid: str, to: str) -> str:
     return str((dest / f"{qid}.mp4").relative_to(ROOT))
 
 
+def publish(qid: str) -> str:
+    """Move a pending video to out/approved, upload it to YouTube, mark it uploaded. Returns the URL.
+
+    Raises on upload failure (status stays 'approved' with upload_error; retry with pipeline.youtube upload).
+    """
+    set_status(qid, "approved", video=_move(qid, "approved"))
+    try:
+        url = youtube.upload(qid)
+    except Exception as e:
+        set_status(qid, "approved", upload_error=str(e)[:300])
+        raise
+    set_status(qid, "uploaded", youtube=url)
+    return url
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)

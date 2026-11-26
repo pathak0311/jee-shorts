@@ -4,9 +4,8 @@ One-time setup:
   1. Google Cloud console: create a project, enable "YouTube Data API v3", create an
      OAuth client of type "Desktop app", download JSON to ~/.config/jee-shorts/client_secret.json
      (add your Google account as a test user on the OAuth consent screen).
-  2. On a headless host, forward the callback port first:  ssh -L 8765:localhost:8765 <user>@<host>
-     then run:  venv/bin/python -m pipeline.youtube auth
-     and open the printed URL in your local browser; pick the channel's account.
+  2. Headless: run `python -m pipeline.youtube auth-url`, open the URL in any browser and pick the channel,
+     then pass the (failed-to-load) http://localhost:8765/?code=... URL to `python -m pipeline.youtube auth-finish "<url>"`.
 
 Usage:
     venv/bin/python -m pipeline.youtube auth | status | upload <qid>
@@ -70,6 +69,45 @@ def auth() -> None:
     status()
 
 
+PENDING_AUTH = CONFIG_DIR / "pending_auth.json"
+REDIRECT = f"http://localhost:{AUTH_PORT}/"
+
+
+def _flow() -> InstalledAppFlow:
+    f = InstalledAppFlow.from_client_secrets_file(str(CLIENT_SECRET), SCOPES, autogenerate_code_verifier=True)
+    f.redirect_uri = REDIRECT
+    return f
+
+
+def auth_url() -> None:
+    """Headless step 1: print a URL to open in any browser; the redirect page will fail to load, that's fine."""
+    import json
+    flow = _flow()
+    url, state = flow.authorization_url(access_type="offline", prompt="consent")
+    PENDING_AUTH.write_text(json.dumps({"state": state, "verifier": flow.code_verifier}))
+    PENDING_AUTH.chmod(0o600)
+    print(url)
+
+
+def auth_finish(redirect_url: str) -> None:
+    """Headless step 2: pass the full http://localhost:8765/?...code=... URL from the browser."""
+    import json
+    from urllib.parse import parse_qs, urlparse
+    st = json.loads(PENDING_AUTH.read_text())
+    qs = parse_qs(urlparse(redirect_url).query)
+    if qs.get("state", [st["state"]])[0] != st["state"]:
+        raise SystemExit("state mismatch: run `auth-url` again")
+    flow = _flow()
+    flow.code_verifier = st["verifier"]
+    flow.fetch_token(code=qs["code"][0] if "code" in qs else redirect_url)
+    CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+    TOKEN.write_text(flow.credentials.to_json())
+    TOKEN.chmod(0o600)
+    PENDING_AUTH.unlink(missing_ok=True)
+    print(f"[youtube] token saved to {TOKEN}")
+    status()
+
+
 def status() -> None:
     if not configured():
         print("[youtube] not configured: run `venv/bin/python -m pipeline.youtube auth`")
@@ -127,12 +165,19 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("auth")
+    sub.add_parser("auth-url")
+    fin = sub.add_parser("auth-finish")
+    fin.add_argument("redirect_url")
     sub.add_parser("status")
     up = sub.add_parser("upload")
     up.add_argument("qid")
     args = ap.parse_args()
     if args.cmd == "auth":
         auth()
+    elif args.cmd == "auth-url":
+        auth_url()
+    elif args.cmd == "auth-finish":
+        auth_finish(args.redirect_url)
     elif args.cmd == "status":
         status()
     else:

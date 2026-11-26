@@ -9,18 +9,22 @@ import argparse
 import asyncio
 import fcntl
 import json
+import os
 import sys
 import traceback
 from pathlib import Path
 
 from .bank import BANK_DIR, load_bank, next_question, set_status
 from .build import build_assets, render
-from .notify import send_review
+from . import youtube
+from .notify import send_published, send_review
+from .review import publish
 from .schema import Storyboard
 from .storyboard_gen import DEFAULT_MODEL, generate
 
 ROOT = Path(__file__).resolve().parent.parent
 PENDING = ROOT / "out" / "pending"
+AUTO_UPLOAD = os.environ.get("SHORTS_AUTO_UPLOAD", "1") == "1"  # 0 = old manual review gate
 
 
 def _review_note(sb: Storyboard, video: Path) -> str:
@@ -64,7 +68,20 @@ def run(q: dict, model: str | None) -> Path:
         set_status(qid, "failed", error=f"{type(e).__name__}: {e}"[:500])
         raise
     set_status(qid, "pending_review", storyboard=str(sb_path.relative_to(ROOT)), video=str(video.relative_to(ROOT)))
-    print(f"[daily] {qid} ready for review: {video.relative_to(ROOT)}")
+    print(f"[daily] {qid} rendered: {video.relative_to(ROOT)}")
+    if AUTO_UPLOAD and youtube.configured():
+        try:
+            url = publish(qid)
+            print(f"[daily] uploaded: {url}")
+            try:
+                send_published(qid, url)
+            except Exception as e:
+                print(f"[daily] Telegram notify failed: {e}")
+            return video
+        except Exception as e:
+            # Video stays in out/approved with upload_error; pipeline.backlog retries it on the next run.
+            print(f"[daily] auto-upload failed ({e}); will retry next run")
+            return video
     try:
         send_review(qid)
         print("[daily] review sent to Telegram")
@@ -98,12 +115,19 @@ def main() -> int:
             print("[daily] bank exhausted: no unprocessed Shorts-suitable questions")
             return 0
     print(f"[daily] {q['qid']} ({q['type']}, {json.dumps(q['source'])})")
+    rc = 0
     try:
         run(q, args.model)
     except Exception:
         traceback.print_exc()
-        return 1
-    return 0
+        rc = 1
+    if AUTO_UPLOAD:
+        try:
+            from .backlog import run as drain_backlog
+            drain_backlog()
+        except Exception:
+            traceback.print_exc()
+    return rc
 
 
 if __name__ == "__main__":
