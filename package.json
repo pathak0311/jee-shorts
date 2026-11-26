@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Automated JEE chemistry/physics YouTube Shorts: question bank to storyboard to Remotion render to review to upload",
   "repository": {},
-  "license": "UNLICENSED",
+  "license": "MIT",
   "private": true,
   "dependencies": {
     "@remotion/captions": "4.0.500",

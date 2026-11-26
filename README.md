@@ -53,3 +53,7 @@ Configuration is by environment variable and local files, nothing is committed:
 - `~/.config/jee-shorts/client_secret.json` - YouTube OAuth client; run `python -m pipeline.youtube auth` once
 
 On a Raspberry Pi, render with `--concurrency=1 --chromium-options="--disable-dev-shm-usage"`.
+
+## License
+
+MIT, see `LICENSE`. Sample questions in `bank/questions.sample.jsonl` come from JEEBench (MIT).
