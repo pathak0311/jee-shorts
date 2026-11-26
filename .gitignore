@@ -1,0 +1,25 @@
+node_modules
+dist
+.DS_Store
+.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Generated output and runtime state
+out/
+.cache/
+logs/
+public/runs/
+public/voiceover.mp3
+public/captions.*
+public/render_props.json
+public/question.png
+public/solution.png
+.daily.lock
+
+# Private question bank and pipeline state (see bank/questions.sample.jsonl for the format)
+bank/questions.jsonl
+bank/status.json
+bank/images/

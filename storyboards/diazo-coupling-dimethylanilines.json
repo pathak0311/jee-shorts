@@ -1,0 +1,114 @@
+{
+  "id": "diazo-coupling-dimethylanilines",
+  "hook": "Can you crack this JEE question?",
+  "tag": "JEE · Organic · Amines",
+  "question": {
+    "type": "MCQ",
+    "image": "../public/question.png",
+    "options": [
+      "(A) P > Q > R",
+      "(B) R > P > Q",
+      "(C) R > Q > P",
+      "(D) P > R > Q"
+    ]
+  },
+  "answer": "A",
+  "rate": "+15%",
+  "scenes": [
+    {
+      "type": "question",
+      "narration": "Three dimethylanilines, one diazonium salt. Which couples fastest? Pause and try.",
+      "countdown": 3
+    },
+    {
+      "type": "molecule",
+      "title": "P — N,N-dimethylaniline",
+      "molecule": {
+        "smiles": "CN(C)c1ccccc1",
+        "label": "P",
+        "highlight_smarts": [
+          "[NX3](C)(C)c",
+          "[NX3]c1cc[cH:1]cc1"
+        ],
+        "lone_pairs": true
+      },
+      "note": "Lone pair → ring: para carbon is electron rich",
+      "narration": "In P, nitrogen's lone pair flows into the ring, so the para carbon becomes very electron rich."
+    },
+    {
+      "type": "reaction",
+      "title": "Azo coupling at para",
+      "reactants": [
+        {
+          "smiles": "CN(C)c1ccccc1",
+          "label": "P"
+        },
+        {
+          "smiles": "[N+](#N)c1ccccc1",
+          "label": "PhN₂⁺"
+        }
+      ],
+      "reagents": "\\text{pH 4–5}",
+      "products": [
+        {
+          "smiles": "CN(C)c1ccc(cc1)/N=N/c1ccccc1",
+          "label": "Azo dye",
+          "highlight_smarts": [
+            "N=N"
+          ]
+        }
+      ],
+      "narration": "Diazonium ions are weak electrophiles, so they attack only strongly activated rings, at the para carbon."
+    },
+    {
+      "type": "molecule",
+      "title": "Q — one ortho methyl",
+      "molecule": {
+        "smiles": "CN(C)c1ccccc1C",
+        "label": "Q",
+        "highlight_smarts": [
+          "[NX3](C)(C)",
+          "[CH3]c"
+        ],
+        "lone_pairs": true
+      },
+      "note": "NMe₂ twists out of plane → less overlap",
+      "narration": "In Q, an ortho methyl crowds the N-methyls. NMe2 twists out of plane, and its lone pair overlaps less."
+    },
+    {
+      "type": "molecule",
+      "title": "R — two ortho methyls",
+      "molecule": {
+        "smiles": "CN(C)c1c(C)cccc1C",
+        "label": "R",
+        "highlight_smarts": [
+          "[NX3](C)(C)",
+          "[CH3]c"
+        ],
+        "lone_pairs": true
+      },
+      "note": "Twisted ~90° → resonance almost off",
+      "narration": "In R, two ortho methyls twist it nearly ninety degrees. Resonance is almost switched off."
+    },
+    {
+      "type": "equation",
+      "title": "Steric inhibition of resonance",
+      "lines": [
+        "\\text{overlap} \\propto \\cos^2\\theta",
+        "\\theta_P < \\theta_Q < \\theta_R",
+        "\\mathbf{P > Q > R}"
+      ],
+      "narration": "This is steric inhibition of resonance. Less overlap, less activation. So P beats Q, and Q beats R."
+    },
+    {
+      "type": "answer",
+      "narration": "Answer: option A.",
+      "answer": "A"
+    },
+    {
+      "type": "cta",
+      "text": "Follow for a JEE question every day",
+      "narration": "Follow for a JEE question every day."
+    }
+  ]
+}

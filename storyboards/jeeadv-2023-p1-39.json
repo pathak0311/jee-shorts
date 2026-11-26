@@ -1,0 +1,103 @@
+{
+  "id": "jeeadv-2023-p1-39",
+  "hook": "Can you crack this JEE question?",
+  "tag": "Physical · Electrochemistry",
+  "source": {
+    "exam": "JEE Advanced",
+    "year": 2023,
+    "session": "Paper 1",
+    "question_no": null
+  },
+  "question": {
+    "type": "MCQ",
+    "image": null,
+    "text": "Plotting $1 / \\Lambda_{\\mathrm{m}}$ against $\\mathrm{c} \\Lambda_{\\mathrm{m}}$ for aqueous solutions of a monobasic weak acid (HX) resulted in a straight line with y-axis intercept of $\\mathrm{P}$ and slope of $\\mathrm{S}$. The ratio $\\mathrm{P} / \\mathrm{S}$ is\n\n\n\n$\\left[\\Lambda_{\\mathrm{m}}=\\right.$ molar conductivity\n\n\n\n$\\Lambda_{\\mathrm{m}}^{\\mathrm{o}}=$ limiting molar conductivity\n\n\n\n$\\mathrm{c}=$ molar concentration\n\n\n\n$\\mathrm{K}_{\\mathrm{a}}=$ dissociation constant of $\\mathrm{HX}$ ]",
+    "options": [
+      "(A) $\\mathrm{K}_{\\mathrm{a}} \\Lambda_{\\mathrm{m}}^{\\mathrm{o}}$",
+      "(B) $\\mathrm{K}_{\\mathrm{a}} \\Lambda_{\\mathrm{m}}^{\\mathrm{o}} / 2$",
+      "(C) $2 \\mathrm{~K}_{\\mathrm{a}} \\Lambda_{\\mathrm{m}}^{\\mathrm{o}}$",
+      "(D) $1 /\\left(\\mathrm{K}_{\\mathrm{a}} \\Lambda_{\\mathrm{m}}^{\\mathrm{o}}\\right)$"
+    ]
+  },
+  "answer": "A",
+  "rate": "+15%",
+  "scenes": [
+    {
+      "type": "question",
+      "countdown": 3,
+      "narration": "Plot {1/Λₘ|one over lambda m} against {cΛₘ|c lambda m} for a weak acid. What is {P/S|P over S}? Pause and try."
+    },
+    {
+      "type": "manim",
+      "title": "Why Λₘ < Λₘ°",
+      "template": "weak_electrolyte",
+      "params": {
+        "molecule": "\\mathrm{HX}",
+        "cation": "\\mathrm{H}^+",
+        "anion": "\\mathrm{X}^-",
+        "alpha": 0.25,
+        "part_label": "\\Lambda_m",
+        "full_label": "\\Lambda_m^\\circ",
+        "result": "\\alpha = \\frac{\\Lambda_m}{\\Lambda_m^\\circ}"
+      },
+      "cues": [
+        "weak",
+        "ionises",
+        "measured",
+        "fraction"
+      ],
+      "narration": "A weak acid only partly ionises, and only ions conduct. So the measured {Λₘ|lambda m} is a fraction, {α|alpha}, of the maximum, {Λₘ°|lambda m nought}."
+    },
+    {
+      "type": "equation",
+      "title": "Ostwald's dilution law",
+      "lines": [
+        "K_a = \\frac{c\\alpha^2}{1-\\alpha}",
+        "\\alpha = \\frac{\\Lambda_m}{\\Lambda_m^\\circ}",
+        "K_a\\Lambda_m^\\circ(\\Lambda_m^\\circ-\\Lambda_m) = c\\Lambda_m^2"
+      ],
+      "narration": "Ostwald's law links {α|alpha} to {Kₐ|K a}. Substitute {α|alpha} and clear the fractions."
+    },
+    {
+      "type": "equation",
+      "title": "It's already a straight line",
+      "lines": [
+        "\\frac{1}{\\Lambda_m} = \\frac{1}{\\Lambda_m^\\circ} + \\frac{1}{K_a(\\Lambda_m^\\circ)^2}\\,c\\Lambda_m",
+        "y = P + S\\,x"
+      ],
+      "narration": "Divide through by {Kₐ(Λₘ°)²Λₘ|K a, lambda m nought squared, lambda m}. It is exactly y equals P plus S x."
+    },
+    {
+      "type": "manim",
+      "title": "Read the graph",
+      "template": "linear_plot",
+      "params": {
+        "x_label": "c\\Lambda_m",
+        "y_label": "\\frac{1}{\\Lambda_m}",
+        "intercept_name": "P",
+        "slope_name": "S",
+        "intercept_tex": "P = \\frac{1}{\\Lambda_m^\\circ}",
+        "slope_tex": "S = \\frac{1}{K_a(\\Lambda_m^\\circ)^2}",
+        "result": "\\frac{P}{S} = K_a\\Lambda_m^\\circ"
+      },
+      "cues": [
+        "the",
+        "line",
+        "intercept",
+        "slope",
+        "so"
+      ],
+      "narration": "The line starts at the intercept, P, one over {Λₘ°|lambda m nought}. The slope S is one over {Kₐ|K a} {Λₘ°|lambda m nought} squared. So {P/S|P over S} is {KₐΛₘ°|K a lambda m nought}."
+    },
+    {
+      "type": "answer",
+      "answer": "A",
+      "narration": "So the answer is option A."
+    },
+    {
+      "type": "cta",
+      "text": "Follow for a JEE question every day",
+      "narration": "Follow for a JEE question every day."
+    }
+  ]
+}

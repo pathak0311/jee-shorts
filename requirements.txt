@@ -1,0 +1,10 @@
+edge-tts
+rdkit
+pydantic>=2
+pillow
+numpy
+matplotlib
+mutagen
+requests
+google-api-python-client
+google-auth-oauthlib
